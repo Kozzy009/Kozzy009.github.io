@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="神さまKOZZYが、六つの占いを混ぜて十のお告げを授ける。">
+<meta name="theme-color" content="#17100c">
+<title>とりあえず占ってしんぜよう｜KOZZYの天命</title>
+<link rel="icon" href="./seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="./"><span aria-hidden="true">✦</span> 天命殿</a>
+  <button id="sound" class="quiet" type="button" aria-pressed="false">儀式の音 <b>OFF</b></button>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span>✦</span> 神さま KOZZY のお告げ <span>✦</span></p>
+      <h1 id="title">とりあえず<br>占って<span>しんぜよう</span></h1>
+      <div class="rule" aria-hidden="true">◆</div>
+      <p class="opening">「頭を垂れよ。おぬしの天命を申し渡す。<br>異議のある者は、先に賽銭を入れよ。」</p>
+      <a href="#prayer" class="button gold">参拝する</a>
+      <p class="notice">18歳以上向け。大人の下ネタを含む創作占いです。</p>
+    </div>
+    <figure class="portrait">
+      <div class="portrait-frame"><img src="./kozzy.webp" alt="煤けた法衣で両手を広げるKOZZY。祭壇には「神さま」と刻まれた翡翠。" width="1050" height="1050" fetchpriority="high"></div>
+      <figcaption><span>✧</span> <b>KOZZY</b> <span>✧</span></figcaption>
+    </figure>
+  </section>
+
+  <section id="prayer" class="panel" aria-labelledby="prayer-title">
+    <div class="section-mark" aria-hidden="true">✦</div>
+    <h2 id="prayer-title" tabindex="-1">天命を願い出る</h2>
+    <p class="intro">仮名でも構わぬ。神前で名乗る名は、おぬしが決めよ。</p>
+    <noscript><p>占いを始めるには、ブラウザでJavaScriptを有効にしてください。</p></noscript>
+    <form id="form">
+      <div class="fields">
+        <label>姓<input name="family" placeholder="例　山田" maxlength="24" required autocomplete="off"></label>
+        <label>名<input name="given" placeholder="例　太郎" maxlength="24" required autocomplete="off"></label>
+        <label>生年月日<input id="birth" name="birth" type="date" min="1850-01-01" required></label>
+        <label>血液型<select name="blood"><option value="">不明・未入力</option><option>A</option><option>B</option><option>O</option><option>AB</option></select></label>
+      </div>
+      <details class="optional">
+        <summary>出生時刻・出生地 <small>任意</small></summary>
+        <div class="fields">
+          <label>出生時刻<input name="time" type="time"></label>
+          <label>出生地のタイムゾーン<select name="zone" id="zone"><option value="">選択する</option></select></label>
+        </div>
+        <p class="micro">生まれた場所のタイムゾーンを選ぶと、出生時の月相を概算します。</p>
+      </details>
+      <div class="upload">
+        <div class="upload-info"><label for="palm">手のひらの写真 <small>任意</small></label><p class="micro">手のひらを開き、明るい場所で画面いっぱいに。写真は端末内で処理します。</p>
+        <input id="palm" type="file" accept="image/*"><p id="palm-status" class="micro" role="status"></p><button id="remove-palm" type="button" class="quiet" hidden>写真を取り消す</button></div>
+        <div id="palm-guide" class="palm-guide" aria-hidden="true">✋</div>
+        <img id="palm-preview" alt="選択した手のひらの写真" width="72" height="72" hidden>
+      </div>
+      <p class="micro">入力内容と写真はこのブラウザ内で処理します。「この端末に保存」を押すと、最新のお告げ1件を保存します。</p>
+      <label class="age"><input type="checkbox" name="adult" required>18歳以上です</label>
+      <button class="button gold submit" id="submit-oracle" type="submit" disabled>天命を授かる <span aria-hidden="true">✦</span></button>
+      <button id="restore" type="button" class="quiet restore" hidden>保存した天命を読む</button>
+      <p id="form-status" class="micro" role="status"></p>
+    </form>
+  </section>
+
+  <section id="result" class="panel result" hidden aria-labelledby="result-title">
+    <div class="section-mark" aria-hidden="true">✦</div>
+    <h2 id="result-title" tabindex="-1">天命授与</h2>
+    <p id="address" class="intro"></p>
+    <ul id="readings" class="readings" aria-label="占いに使用した材料"></ul>
+    <div class="reveal-bar"><span id="count" role="status"></span><button id="all" class="quiet" type="button">一気に読む</button></div>
+    <ol id="cards" class="cards"></ol>
+    <div class="actions">
+      <button id="next" class="button gold" type="button">次のお告げを聞く</button>
+      <button id="reroll" class="button gold" type="button" hidden>もう一度お告げを聞く</button>
+      <button id="save" class="button outline" type="button" disabled>この端末に保存</button>
+      <button id="share" class="button outline" type="button" disabled>共有画像を保存</button>
+      <button id="edit" class="quiet" type="button">参拝の情報に戻る</button>
+    </div>
+    <p id="result-status" class="micro" role="status"></p>
+  </section>
+</main>
+<footer>
+  <details class="sources"><summary>占いの材料と出典</summary><ul id="sources"></ul><p>動物タイプ、姓名の採点、各お告げはゲーム独自の創作です。</p><p>四十八手の呼び名には資料によって違いがあります。本作では複数の資料を参考に、名称を48件選びました。</p></details>
+  <p><a href="https://kozzy009.github.io/apps.html">KOZZY’S ROOMのAPPS一覧</a></p>
+  <p>© 天命殿 · 神さま KOZZY</p>
+</footer>
+</body>
+</html>
